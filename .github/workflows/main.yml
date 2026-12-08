@@ -7,6 +7,9 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
+      - name: Redirecionar link antigo do NVorbis
+        run: git config --global url."https://github.com".insteadOf "https://github.com/MrHelmut/NVorbis.git"
+
       - name: Baixar codigo
         uses: actions/checkout@v4
         with:
