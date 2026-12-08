@@ -21,7 +21,7 @@ jobs:
       - name: Restaurar pacotes e compilar
         shell: pwsh
         run: |
-          nuget restore "Sonic4Episode1\Sonic4 ep I.sln"
+          nuget restore "Sonic4Episode1\packages.config" -PackagesDirectory "Sonic4Episode1\packages"
           msbuild "Sonic4Episode1\Sonic4Episode1.csproj" /p:Configuration=Release /p:OutDir="$PWD\jogo_pronto\"
 
       - name: Salvar arquivo ZIP
