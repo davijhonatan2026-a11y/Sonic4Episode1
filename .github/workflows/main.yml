@@ -7,13 +7,13 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Redirecionar link antigo do NVorbis
-        run: git config --global url."https://github.com".insteadOf "https://github.com/MrHelmut/NVorbis.git"
-
-      - name: Baixar codigo
+      - name: Baixar codigo principal
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
+
+      - name: Baixar submodulos principais
+        run: git submodule update --init
 
       - name: Configurar .NET
         uses: actions/setup-dotnet@v4
