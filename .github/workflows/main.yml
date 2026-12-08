@@ -12,8 +12,8 @@ jobs:
         with:
           submodules: false
 
-      - name: Baixar submodulos principais
-        run: git submodule update --init
+      - name: Baixar submodulos do FNA
+        run: git submodule update --init --recursive Submodules/FNA
 
       - name: Configurar .NET
         uses: actions/setup-dotnet@v4
