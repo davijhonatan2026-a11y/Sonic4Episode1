@@ -15,14 +15,15 @@ jobs:
       - name: Baixar submodulos principais
         run: git submodule update --init
 
-      - name: Configurar MSBuild
-        uses: microsoft/setup-msbuild@v2
+      - name: Configurar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            7.0.x
+            8.0.x
 
-      - name: Compilar projeto FNA
-        shell: pwsh
-        run: |
-          nuget restore "Sonic4Episode1.FNA\Sonic4Episode1.FNA.csproj" -PackagesDirectory "packages"
-          msbuild "Sonic4Episode1.FNA\Sonic4Episode1.FNA.csproj" /p:Configuration=Release /p:OutDir="$PWD\jogo_pronto\"
+      - name: Compilar jogo (FNA)
+        run: dotnet publish "Sonic4Episode1.FNA\Sonic4Episode1.FNA.csproj" -c Release -r win-x64 --self-contained false -o ./jogo_pronto
 
       - name: Salvar arquivo ZIP
         uses: actions/upload-artifact@v4
