@@ -22,6 +22,13 @@ jobs:
         shell: pwsh
         run: |
           nuget install MonoGame.Framework.WindowsDX -Version 3.7.1.189 -OutputDirectory "Sonic4Episode1\packages"
+          
+          $resx = Get-ChildItem -Recurse -Filter "Strings.resx" | Select-Object -First 1
+          if ($resx) {
+            New-Item -ItemType Directory -Force -Path "Sonic4Episode1\Sonic4ep1" | Out-Null
+            Copy-Item $resx.FullName -Destination "Sonic4Episode1\Sonic4ep1\Strings.resx" -Force
+          }
+          
           msbuild "Sonic4Episode1\Sonic4Episode1.csproj" /p:Configuration=Release /p:OutDir="$PWD\jogo_pronto\"
 
       - name: Salvar arquivo ZIP
