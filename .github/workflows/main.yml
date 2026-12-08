@@ -18,17 +18,11 @@ jobs:
       - name: Configurar MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Compilar com MSBuild
+      - name: Restaurar pacotes e compilar
         shell: pwsh
         run: |
-          Write-Host "=== Arquivos encontrados ==="
-          Get-ChildItem -Recurse -Include "*.sln","*.csproj" | Where-Object { $_.FullName -notmatch "Submodules" } | ForEach-Object { Write-Host $_.FullName }
-          
-          $proj = Get-ChildItem -Recurse -Filter "*.csproj" | Where-Object { $_.FullName -notmatch "Submodules" -and $_.Name -notmatch "Android|iOS|Wasm|Shared" } | Select-Object -First 1
-          Write-Host "=== Compilando: $($proj.FullName) ==="
-          
-          nuget restore "$($proj.FullName)"
-          msbuild "$($proj.FullName)" /p:Configuration=Release /p:OutDir="$PWD\jogo_pronto\"
+          nuget restore "Sonic4Episode1\Sonic4 ep I.sln"
+          msbuild "Sonic4Episode1\Sonic4Episode1.csproj" /p:Configuration=Release /p:OutDir="$PWD\jogo_pronto\"
 
       - name: Salvar arquivo ZIP
         uses: actions/upload-artifact@v4
